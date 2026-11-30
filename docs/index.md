@@ -8,11 +8,15 @@
 
 ## Esquemático y placa (rev-c)
 
-Generados automáticamente por GitHub Actions a partir de `hardware/ataconso-v-0-rev-c/ataconso-v-0-rev-c.kicad_sch` y `.kicad_pcb` en cada push que los modifica.
+Generados automáticamente por GitHub Actions (con [kicad-retrata](https://github.com/piruetasxyz/kicad-retrata)) a partir de `hardware/ataconso-v-0-rev-c/ataconso-v-0-rev-c.kicad_sch` y `.kicad_pcb` en cada push que los modifica.
 
 ![Esquemático de ataconso rev-c](./images/ataconso-esquematico.svg)
 
 ![Placa de ataconso rev-c](./images/ataconso-placa.svg)
+
+Render 3D de la placa:
+
+<video src="./videos/ataconso-placa-3d-giro.mp4" autoplay loop muted playsinline width="540">Render 3D de la placa de ataconso rev-c.</video>
 
 ## Bill of materials (rev-c)
 

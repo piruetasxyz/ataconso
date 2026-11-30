@@ -1438,7 +1438,7 @@
 				)
 			)
 		)
-		(property "Footprint" "BYOM_General:IDC-Header_2x05_P2.54mm_Vertical"
+		(property "Footprint" "ataconso-v-0-rev-c:IDC-Header_2x05_P2.54mm_Vertical"
 			(at 40.64 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -1542,7 +1542,7 @@
 				)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:SOD-123FL_L2.8-W1.8-LS3.7-R-RD"
+		(property "Footprint" "ataconso-v-0-rev-c:SOD-123FL_L2.8-W1.8-LS3.7-R-RD"
 			(at 76.2 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -1934,7 +1934,7 @@
 				)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:SOD-123FL_L2.8-W1.8-LS3.7-R-RD"
+		(property "Footprint" "ataconso-v-0-rev-c:SOD-123FL_L2.8-W1.8-LS3.7-R-RD"
 			(at 76.2 64.77 0)
 			(hide yes)
 			(show_name no)

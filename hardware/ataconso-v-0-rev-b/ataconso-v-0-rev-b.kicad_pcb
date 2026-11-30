@@ -417,7 +417,7 @@
         (xyz 1 1 1)) 
       (rotate 
         (xyz 0 0 0)))) 
-  (footprint "parla:spdt_ssd12d00g3" 
+  (footprint "ataconso-v-0-rev-b:spdt_ssd12d00g3" 
     (layer "F.Cu") 
     (uuid "3bc876e3-40f2-45dc-a894-8ec99ac7f874") 
     (at 67 55.54 90) 
@@ -608,28 +608,14 @@
       (pinfunction "C_3") 
       (pintype "passive") 
       (uuid "18343d43-f6f5-4fda-8a3b-7fd7ae967143")) 
-    (embedded_fonts no) 
-    (model "Buttons_Switches_ThroughHole.3dshapes/SW_Micro_SPST.wrl" 
-      (offset 
-        (xyz 0 0 0)) 
-      (scale 
-        (xyz 0.33 0.33 0.33)) 
-      (rotate 
-        (xyz 5 5 0))) 
-    (model "${KISYS3DMOD}/Button_Switch_THT.3dshapes/SW_CuK_JS202011CQN_DPDT_Straight.step" 
+    (embedded_fonts no)  
+    (model "${KICAD10_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_CK_JS202011CQN_DPDT_Straight.step" 
       (offset 
         (xyz -2.5 1.5 0)) 
       (scale 
         (xyz 1 1 1)) 
       (rotate 
-        (xyz 0 0 0))) 
-    (model "${KICAD_PERSONALES}/ss12d00-1.snapshot.10/SPDT slide switch SS12D00.step" 
-      (offset 
-        (xyz 0 0 0)) 
-      (scale 
-        (xyz 1 1 1)) 
-      (rotate 
-        (xyz 0 0 0)))) 
+        (xyz 0 0 0))) ) 
   (footprint "LED_THT:LED_D5.0mm" 
     (layer "F.Cu") 
     (uuid "4c808f17-ac22-43d6-b17a-05f5d4a93a45") 

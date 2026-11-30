@@ -3030,7 +3030,7 @@
       (effects 
         (font 
           (size 1.27 1.27)))) 
-    (property "Footprint" "parla:spdt_ssd12d00g3" 
+    (property "Footprint" "ataconso-v-0-rev-b:spdt_ssd12d00g3" 
       (at 161.925 21.59 0) 
       (hide yes) 
       (show_name no) 

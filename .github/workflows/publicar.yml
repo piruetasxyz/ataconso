@@ -1,0 +1,95 @@
+name: Retratar y publicar
+
+# Genera el video del render 3D con kicad-visor, las capturas y la BOM con
+# kicad-retrata (y hace commit de lo que cambie), y después construye docs/
+# con Jekyll y lo despliega en GitHub Pages, todo en la misma corrida.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # Genera el video del render 3D de la placa girando, con el estilo estándar
+  # de popusintes, y hace commit si cambia. El estilo y los pasos están en
+  # https://github.com/piruetasxyz/popusintes/blob/main/.github/workflows/girar-placa.yml
+  girar:
+    if: github.repository == 'piruetasxyz/ataconso'
+    uses: piruetasxyz/popusintes/.github/workflows/girar-placa.yml@main
+    secrets: inherit
+
+  construir:
+    needs: girar
+    if: github.repository == 'piruetasxyz/ataconso'
+    runs-on: ubuntu-latest
+    steps:
+      # Se clona la punta de la rama, no el commit que disparó la corrida,
+      # para incluir el video que girar pudo haber agregado; si no, el push
+      # de kicad-retrata sería rechazado.
+      - name: Clonar repositorio
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+
+      # Talagante no puede quedar pública en el repositorio: se guarda en
+      # base64 en el secreto FUENTE_TALAGANTE y se escribe fuera del
+      # repositorio, para que no termine en el commit de kicad-retrata.
+      - name: Instalar fuentes privadas
+        env:
+          FUENTE_TALAGANTE: ${{ secrets.FUENTE_TALAGANTE }}
+        run: |
+          set -eu
+          if [ -z "$FUENTE_TALAGANTE" ]; then
+            echo "::error::Falta el secreto FUENTE_TALAGANTE."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/fuentes"
+          printf '%s' "$FUENTE_TALAGANTE" | base64 --decode > "$RUNNER_TEMP/fuentes/Talagante.otf"
+
+      # La serigrafía de ataconso también usa Dosis (SIL OFL), que se
+      # descarga de google/fonts y se instala fuera del repositorio, igual
+      # que Talagante.
+      - name: Instalar fuentes públicas
+        run: |
+          set -eu
+          curl -fsSL -o "$RUNNER_TEMP/fuentes/Dosis.ttf" \
+            "https://github.com/google/fonts/raw/main/ofl/dosis/Dosis%5Bwght%5D.ttf"
+
+      - name: Retratar con kicad-retrata
+        uses: piruetasxyz/kicad-retrata@v0
+        with:
+          carpeta-fuentes: ${{ runner.temp }}/fuentes
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v6
+
+      - name: Construir con Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+
+      - name: Subir artefacto de Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site
+
+  desplegar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Desplegar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v5
