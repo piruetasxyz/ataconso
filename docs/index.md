@@ -28,9 +28,9 @@ Generado a partir de `hardware/ataconso-v-0-rev-c/ataconso-v-0-rev-c.kicad_sch`.
 | --- | --- | --- | --- | --- |
 | C1, C2, C3, C4, C5, C6, C8 | 7 | 100n | Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder | Capacitor cerámico |
 | C7 | 1 | 1u | *(sin huella asignada)* | Capacitor electrolítico |
-| D1, D2 | 2 | D_Schottky | easyeda2kicad:SOD-123FL_L2.8-W1.8-LS3.7-R-RD | Diodo Schottky |
+| D1, D2 | 2 | D_Schottky | ataconso-v-0-rev-c:SOD-123FL_L2.8-W1.8-LS3.7-R-RD | Diodo Schottky |
 | J1 | 1 | AudioJack2_SwitchT | ataconso-v-0-rev-c:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical | Jack de audio 3.5mm |
-| J2 | 1 | Conn_02x05_Odd_Even | BYOM_General:IDC-Header_2x05_P2.54mm_Vertical | Header 2x05 |
+| J2 | 1 | Conn_02x05_Odd_Even | ataconso-v-0-rev-c:IDC-Header_2x05_P2.54mm_Vertical | Header 2x05 |
 | R1 | 1 | 10k | *(sin huella asignada)* | Resistencia |
 | R2 | 1 | 1k | *(sin huella asignada)* | Resistencia |
 | R3 | 1 | 100k | *(sin huella asignada)* | Resistencia |
