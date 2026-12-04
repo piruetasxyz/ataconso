@@ -88,7 +88,7 @@
 			(mirror no)
 			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "gerber/")
+			(outputdirectory "../ataconso-v-0-rev-c-fab/")
 		)
 	)
 	(footprint "ataconso-v-0-rev-c:POT_TH_Alps_RK09K_Single_Vertical"

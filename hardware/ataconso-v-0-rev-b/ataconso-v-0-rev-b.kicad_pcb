@@ -79,7 +79,7 @@
       (mirror no) 
       (drillshape 0) 
       (scaleselection 1) 
-      (outputdirectory "gerber/"))) 
+      (outputdirectory "../ataconso-v-0-rev-b-fab/"))) 
   (footprint "Potentiometer_THT:Potentiometer_Piher_PT-6-V_Vertical" 
     (layer "F.Cu") 
     (uuid "19ecbdfb-07f2-4770-a4dd-9f85f01763b5") 

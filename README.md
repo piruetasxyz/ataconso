@@ -15,8 +15,23 @@ Documentación, esquemático, placa y Bill of materials: <https://piruetas.xyz/a
 ## Revisiones
 
 - `rev-a`: experimento, no ha sido fabricado. No está en este repositorio.
-- `rev-b`: fabricado entre agosto y septiembre 2026, funcionó. Dos NE555, alimentación por jack de barril o bornera.
+- `rev-b`: fabricado entre agosto y septiembre 2026, funcionó. Dos NE555, alimentación por jack de barril y salida de audio por bornera.
 - `rev-c`: revisión activa (en desarrollo), en formato eurorack: header de alimentación de 10 pines (±12V), NA556 y TL072.
+
+### Notas sobre rev-b
+
+El circuito es un generador de tonos escalonados (el clásico "Atari Punk Console"): un NE555 astable (U1, con R1 10k, RV1 470k y C1 10n, de 150 Hz a 14 kHz aprox.) dispara un NE555 monoestable (U2, con RV2 470k, R2 1k y C3 100n). La salida de U2 pasa por C5 (100µ) a la bornera J1. La alimentación entra por el jack de barril J2, pasa por el interruptor SW1 y por el diodo de protección D1 (1N4007), y el LED D2 indica que está encendido. La placa mide 100 × 20 mm, que ya es un tamaño válido para eurorack.
+
+Problemas conocidos, para no repetirlos:
+
+- El pad 2 (GND) de C4 no está conectado al plano de tierra (el DRC lo marca como conexión faltante, también después de rellenar las zonas). En las placas fabricadas el pin CONT de U2 queda sin su condensador de filtro. Funciona porque ese condensador es opcional, pero el ancho de pulso del monoestable queda más expuesto a ruido.
+- No hay condensadores de desacoplo en la alimentación: C2 y C4 van a los pines CONT, no entre VCC y GND. Falta un 100n junto a cada 555 y un electrolítico después de D1. Los 555 bipolares generan picos de corriente en cada conmutación.
+- El valor de U1 y U2 dice `NE555D`, pero la huella es DIP-8. El sufijo "D" es el encapsulado SOIC: quien compre según la BOM recibe chips que no calzan en el zócalo.
+- RV1 y RV2 son trimmers (Piher PT-6), no potenciómetros de panel.
+- El pin 1 de RV1 y RV2 queda al aire. Conviene unirlo al cursor: si el cursor de RV2 pierde contacto, la resistencia de tiempo del monoestable queda abierta y la salida se queda en alto.
+- La salida no tiene resistencia en serie ni control de volumen.
+- No tiene agujeros de montaje.
+- El ERC muestra dos errores de pines de alimentación sin fuente (falta `PWR_FLAG`) y varios símbolos de la zona de alimentación fuera de la grilla. Son detalles del esquemático y no afectan a la placa.
 
 ### Pendientes para rev-c
 
@@ -27,7 +42,8 @@ Documentación, esquemático, placa y Bill of materials: <https://piruetas.xyz/a
 
 ## Estructura del repositorio
 
-- [hardware/ataconso-v-0-rev-b](./hardware/ataconso-v-0-rev-b): proyecto de KiCad de rev-b (esquemático y placa). Los gerbers y archivos de taladrado están en [ataconso-v-0-rev-b-gerber](./hardware/ataconso-v-0-rev-b/ataconso-v-0-rev-b-gerber).
+- [hardware/ataconso-v-0-rev-b](./hardware/ataconso-v-0-rev-b): proyecto de KiCad de rev-b (esquemático y placa).
+- [hardware/ataconso-v-0-rev-b-fab](./hardware/ataconso-v-0-rev-b-fab): gerbers y archivos de taladrado con que se fabricó rev-b. También están comprimidos en [ataconso-v-0-rev-b-fab.zip](./hardware/ataconso-v-0-rev-b-fab.zip), para subirlos directamente al fabricante.
 - [hardware/ataconso-v-0-rev-c](./hardware/ataconso-v-0-rev-c): proyecto de KiCad de rev-c (en desarrollo), con la hoja `fuente-alimentacion.kicad_sch`.
 - [panel/ataconso-v-0-rev-c](./panel/ataconso-v-0-rev-c): archivos fuente de OpenSCAD del panel de 5 HP para rev-c. Se abre [ataconso.scad](./panel/ataconso-v-0-rev-c/ataconso.scad). La versión grabada y el espesor están en [versiones.scad](./panel/ataconso-v-0-rev-c/versiones.scad).
 - [terceros/popusintes-cajas-paneles](https://github.com/piruetasxyz/popusintes-cajas-paneles): submódulo de git con las constantes eurorack y las funciones y módulos de OpenSCAD compartidos entre las cajas y paneles de popusintes. Para clonar el repositorio con el submódulo: `git clone --recursive https://github.com/piruetasxyz/ataconso.git`, o `git submodule update --init` si ya estaba clonado.
